@@ -42,8 +42,11 @@ python analysis/03_calibration_overlap.py
 python analysis/04_guided_proto.py
 python analysis/05_breast_late_push.py
 python analysis/06_buscot_replication.py
+python analysis/07_cbis_h2_interval.py
+python analysis/08_operating_points.py
 python supplement/make_tables.py
 python figures/figure2.py
+python figures/figure_s3.py
 ```
 
 For Figures 1, S1 and S2, run `figures/make_example_pool.py`, then `training/08_cbis_example_fields.py` on Kaggle, then `figures/figure1.py` and `figures/figures_s1_s2.py`.
@@ -62,8 +65,11 @@ GPU training is not bit-for-bit deterministic, so retrained models can differ sl
 | Guided Proto-CBM | `04_guided_proto.py` | `m2v4_*` |
 | BrEaST late push | `05_breast_late_push.py` | `m2v4_us_latepush_*` |
 | BUS-CoT replication | `06_buscot_replication.py` | `m2bc_*` |
+| CBIS-DDSM interval for the H2 rank correlation | `07_cbis_h2_interval.py` | `m2v2_3seed_h2_interval.json` |
+| Sensitivity, specificity and precision | `08_operating_points.py` | `m2_operating_points.csv` |
 | Tables S1 to S7 | `supplement/make_tables.py` | reads the above |
 | Figure 2 | `figures/figure2.py` | reads the above |
+| Figure S3 | `figures/figure_s3.py` | `m2v2_3seed_h2_bootstrap.csv`, `m2bc_h2_bootstrap.csv` |
 
 In file and column names, `bb` is the black-box, `proto` the initial Proto-CBM, `proto4` the guided Proto-CBM and `path` pathology.
 
@@ -72,8 +78,9 @@ In file and column names, `bb` is the black-box, `proto` the initial Proto-CBM, 
 - The BUS-CoT analysis plan (`analysis/buscot_analysis_plan.md`) was written before any model was trained on those images. It is not a public preregistration.
 - The guided Proto-CBM was developed after the initial test results were seen.
 - The late-push BrEaST run and the 14 x 14 grid pilot are post hoc. The pilot missed its stopping rule and was not continued.
+- The bootstrap interval for the CBIS-DDSM rank correlation (`07_cbis_h2_interval.py`) and the operating points (`08_operating_points.py`) were added after the main analysis.
 - Figure 1 shows examples picked by eye. Figures S1 and S2 show the rule-based selection, errors included.
 
 ## Licence and citation
 
-To be added by the authors before release.
+Code is released under the licence in the LICENSE file.

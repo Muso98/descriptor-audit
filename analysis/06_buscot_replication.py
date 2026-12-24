@@ -78,10 +78,11 @@ def summ(A,B=2000):
     for o in m: T[o]=est[o]; T[o+"_lo"],T[o+"_hi"]=np.quantile(bt[o],[.025,.975],axis=0)
     T["interv"]=A["iv"].mean(0)
     H=dict(H2=sp(est["bb"],est["path"]),lo=np.quantile(r2,.025),hi=np.quantile(r2,.975),H2_cbm=sp(est["cbm"],est["path"]),cbm_lo=np.quantile(r3,.025),raw=sp(T.bb_raw,T.path),faith=sp(T.interv,T.cbm),per_seed=[sp(A["ph"]["bb"][k].mean(1),A["ph"]["path"][k].mean(1)) for k in range(3)])
-    return T,H
-RES={}
+    DRAWS.append(r2); return T,H
+RES={}; DRAWS=[]
 for k,m in SUB.items():
     RES[k]=summ(audit(m)); print("\n==",k,{a:np.round(b,3) for a,b in RES[k][1].items()}); print(RES[k][0].round(3).to_string())
+pd.DataFrame(dict(zip(SUB,DRAWS))).round(4).to_csv(f"{RESULTS}/m2bc_h2_bootstrap.csv",index=False)  # draws for Figure S3
 RES["nosize"]=summ(audit(allm,False)); print("\n== nosize",{a:np.round(b,3) for a,b in RES["nosize"][1].items()}); print(RES["nosize"][0][["concept","bb","path"]].round(3).to_string())
 print("corr size: bb",np.corrcoef(P[0].lesion_area_log,ENS["bb"])[0,1].round(3),"cbm",np.corrcoef(P[0].lesion_area_log,ENS["cbm"])[0,1].round(3),"malignancy",np.corrcoef(P[0].lesion_area_log,y)[0,1].round(3))
 

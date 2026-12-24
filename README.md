@@ -140,10 +140,6 @@ Please cite the archived code. GitHub's "Cite this repository" button gives othe
 
 This DOI always leads to the latest version. Each release also has its own DOI on Zenodo.
 
-## Use of AI
-
-The training, analysis and plotting code was written with Claude (Anthropic). The authors ran the model training and checked the results.
-
 ## Licence and contact
 
 The code is released under the [MIT licence](LICENSE). The datasets keep their own licences. For questions, open an issue in this repository.

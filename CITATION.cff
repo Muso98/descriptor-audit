@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code, please cite it as below."
 type: software
 title: "Descriptor audit: code for a doubly robust audit of BI-RADS concept bottleneck models"
-version: 1.0.0
+version: 1.0.1
 authors:
   - family-names: Abdusalomov
     given-names: Akmalbek
@@ -11,3 +11,5 @@ authors:
     given-names: Musabek
     affiliation: "Tashkent University of Information Technologies named after Muhammad al-Khwarizmi"
 repository-code: "https://github.com/Muso98/descriptor-audit"
+license: MIT
+doi: 10.5281/zenodo.25598778

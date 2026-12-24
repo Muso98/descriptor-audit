@@ -3,32 +3,17 @@
 Input: results/ (scripts 01, 02, 04, 06) and model_outputs/cbis_guided/train_log4_s*.json.
 """
 import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "analysis"))
-from paths import OUTPUTS, RESULTS
+from paths import RESULTS
 from style import apply_style, panel_letter
 from matplotlib.lines import Line2D
 import matplotlib.pyplot as plt
-import json, glob, numpy as np, pandas as pd
+import numpy as np, pandas as pd
 from scipy.stats import spearmanr
 mg=pd.read_csv(f"{RESULTS}/m2v2_3seed_aipw_audit.csv"); us=pd.read_csv(f"{RESULTS}/m2us_aipw_audit.csv")
 q=pd.read_csv(f"{RESULTS}/m2v4_prototype_auc.csv")
 print("rho",spearmanr(mg.bb_aipw,mg.path_aipw)[0],spearmanr(us.bb_aipw,us.path_aipw)[0],len(mg),len(us))
 print("poor overlap >=.2:",(mg.poor_overlap>=.2).sum(),(us.poor_overlap>=.2).sum(), mg.groupby('good').poor_overlap.agg(['min','max']).to_string(), us.groupby('good').poor_overlap.agg(['min','max']).to_string())
-def recs(o):
-    if isinstance(o,dict):
-        if "proto_auc" in o: yield o
-        for v in o.values(): yield from recs(v)
-    elif isinstance(o,list):
-        for v in o: yield from recs(v)
-rows=[]
-for s in (0,1,2):
-    seen=set()
-    for r in recs(json.load(open(f"{OUTPUTS}/cbis_guided/train_log4_s{s}.json"))):
-        if r["seed"]!=s or (r["lesion"],r["fold"]) in seen: continue
-        seen.add((r["lesion"],r["fold"]))
-        C=q[q.lesion==r["lesion"]].concept.tolist(); assert len(C)==len(r["proto_auc"])
-        for c,a in zip(C,r["proto_auc"]):
-            for p,v in enumerate(a): rows.append((r["lesion"],c,s,r["fold"],p,v))
-pa=pd.DataFrame(rows,columns="lesion concept seed fold proto auc".split())
+pa=pd.read_csv(f"{RESULTS}/m2v4_prototype_auc_all.csv")
 m=pa.groupby(["lesion","concept"]).auc.agg(["size","mean","median"]).reset_index().merge(q,on=["lesion","concept"])
 print(m[["lesion","concept","size","median_x"]].to_string()); print("max diff to saved table",(m.mean_x-m.mean_y).abs().max())
 print((pa.auc<.55).groupby(pa.lesion).mean(), pa.auc.min(), pa.auc.max())

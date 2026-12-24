@@ -68,11 +68,12 @@ Q=[];PA=[]
 for s in SEEDS:
     for r in json.load(open(f"{S4}train_log4_s{s}.json"))["runs"]:
         a=np.array(r["proto_auc"],float); Q.append(dict(lesion=r["lesion"],seed=s,fold=r["fold"],**{k:r[k] for k in ["loc_oof","loc_chance","loc_oof_v3zone","loc_chance_v3zone","proto_auc_mean","proto_auc_lt055","best_epoch"]},n_inv=int((a<.4).sum()),dmax=max(r["push_d_mean"])))
-        for c,row in zip(C[r["lesion"]],a): PA+=[dict(lesion=r["lesion"],concept=c,seed=s,fold=r["fold"],auc=x) for x in row]
+        for c,row in zip(C[r["lesion"]],a): PA+=[dict(lesion=r["lesion"],concept=c,seed=s,fold=r["fold"],proto=p,auc=x) for p,x in enumerate(row)]
 Q=pd.DataFrame(Q);PA=pd.DataFrame(PA); print("order ok",[list(np.load(f"{S4}prototypes4_{l}_s0_fold0.npz")["concepts"])==C[l] for l in LES])
 print(Q.groupby("lesion").agg(["mean","min","max"]).drop(columns=["seed","fold"]).round(3).T.to_string())
 pq=PA.groupby(["lesion","concept"],sort=False).auc.agg(["mean","median","min","max",("lt55",lambda x:(x<.55).mean()),("lt40",lambda x:(x<.4).mean())]).reset_index(); print(pq.round(3).to_string())
-pq.round(4).to_csv(f"{RESULTS}/m2v4_prototype_auc.csv",index=False); Q.round(4).to_csv(f"{RESULTS}/m2v4_fold_quality.csv",index=False)
+pq.round(4).to_csv(f"{RESULTS}/m2v4_prototype_auc.csv",index=False); PA.to_csv(f"{RESULTS}/m2v4_prototype_auc_all.csv",index=False);  # one row per prototype, for Figure 2d
+Q.round(4).to_csv(f"{RESULTS}/m2v4_fold_quality.csv",index=False)
 for s in SEEDS:
     z=np.load(f"{S4}prototypes4_calc_s{s}_fold0.npz"); i=list(z["concepts"]).index("calc_fine_linear_branching"); d=D["calc","train_oof",s].set_index("lesion_id")
     print(s,d.loc[z["lesion_id"][3*i:3*i+3],C["calc"][:5]+["malignant"]].to_string(header=(s==0)))

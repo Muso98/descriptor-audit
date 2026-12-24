@@ -1,0 +1,12 @@
+concept,late_aipw,bb_aipw,late_interv,path_aipw
+shape_irregular,0.5069,0.4858,0.5059,0.0452
+margin_not_circumscribed,0.0942,0.2039,0.8566,0.325
+margin_spiculated,0.8353,0.7665,0.3009,0.1381
+margin_angular,0.5049,0.3885,0.3939,0.138
+margin_indistinct,-0.0547,0.0767,0.1868,0.099
+margin_microlobulated,0.5676,0.5751,0.3095,0.1731
+echo_hypoechoic,0.2798,0.3131,0.2872,0.1322
+posterior_shadowing,0.5307,0.4515,-0.0952,-0.0453
+posterior_enhancement,-0.0913,0.1698,-0.1019,-0.0002
+halo_present,0.0448,0.0728,0.5294,0.1354
+calc_present,-0.5671,-0.5454,0.2874,0.0615

@@ -1,0 +1,12 @@
+concept,n_pos,cbm_auc
+edge_not_regular,2115,0.8866
+edge_irregular,1098,0.9205
+boundary_not_clear,2089,0.8813
+boundary_somewhat_unclear_or_worse,1476,0.9103
+boundary_unclear,829,0.931
+calc_definite,436,0.8974
+calc_micro,301,0.9004
+echo_hypoechoic,2773,0.7912
+echo_anechoic,322,0.9617
+echo_complex_cystic_solid,317,0.91
+echo_heterogeneous,376,0.771

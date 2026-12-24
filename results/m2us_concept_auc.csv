@@ -1,0 +1,12 @@
+concept,n_pos,cbm,proto
+shape_irregular,140,0.8784,0.7886
+margin_not_circumscribed,137,0.8524,0.7724
+margin_spiculated,33,0.8237,0.5868
+margin_angular,42,0.8278,0.6291
+margin_indistinct,115,0.8195,0.7076
+margin_microlobulated,36,0.7503,0.661
+echo_hypoechoic,148,0.726,0.491
+posterior_shadowing,50,0.8098,0.5012
+posterior_enhancement,36,0.7921,0.5361
+halo_present,55,0.7951,0.6919
+calc_present,25,0.6479,0.6312

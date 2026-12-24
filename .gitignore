@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# per-lesion outputs carry dataset annotations: do not publish
+model_outputs/*
+!model_outputs/README.md
+# trained weights and medical images
+*.pt
+*.npz
+figures/*.png
